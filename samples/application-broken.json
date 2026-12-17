@@ -1,0 +1,21 @@
+{
+  "application": {
+    "display_name": "legacy-orders-rollup",
+    "language": "JAVA",
+    "spark_version": "2.4.4",
+    "file_uri": "https://objectstorage.example.com/n/axaxb/b/artifacts/o/orders.jar",
+    "driver_shape": "VM.Standard.E4.Flex",
+    "executor_shape": "VM.Standard3.Flex",
+    "num_executors": 300,
+    "logs_bucket_uri": "",
+    "warehouse_bucket_uri": "",
+    "max_duration_in_minutes": 2880,
+    "arguments": ["--window", "${window_days}", "--mode", "${mode}"],
+    "parameters": [{ "name": "window_days", "value": "7" }]
+  },
+  "run": {
+    "display_name": "legacy-orders-rollup-run-2026-12-18-with-a-very-long-name-that-goes-past-the-console-limit",
+    "type": "STREAMING",
+    "idle_timeout_in_minutes": 60
+  }
+}
