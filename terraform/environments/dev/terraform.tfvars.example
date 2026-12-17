@@ -1,0 +1,14 @@
+# Copy to terraform.tfvars and fill in values from your own tenancy.
+tenancy_ocid             = "ocid1.tenancy.oc1..example"
+region                   = "ap-mumbai-1"
+compartment_id           = "ocid1.compartment.oc1..example"
+object_storage_namespace = "examplenamespace"
+
+display_name = "daily-sales-curation"
+language     = "PYTHON"
+spark_version = "3.5.0"
+file_uri     = "oci://data-lake-artifacts@examplenamespace/apps/sales_curate.py"
+num_executors = 4
+max_duration_in_minutes = 90
+private_endpoint_id = ""
+create_run = false
