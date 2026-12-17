@@ -1,0 +1,28 @@
+{
+  "application": {
+    "display_name": "daily-sales-curation",
+    "language": "PYTHON",
+    "spark_version": "3.5.0",
+    "file_uri": "oci://data-lake-artifacts@axaxb/apps/sales_curate.py",
+    "driver_shape": "VM.Standard.E4.Flex",
+    "driver_shape_config": { "ocpus": 1, "memory_in_gbs": 16 },
+    "executor_shape": "VM.Standard.E4.Flex",
+    "executor_shape_config": { "ocpus": 2, "memory_in_gbs": 32 },
+    "num_executors": 4,
+    "logs_bucket_uri": "oci://dataflow-logs@axaxb/logs/daily-sales-curation",
+    "warehouse_bucket_uri": "oci://data-lake-warehouse@axaxb/warehouse",
+    "private_endpoint_id": "ocid1.dataflowprivateendpoint.oc1.ap-mumbai-1.example",
+    "max_duration_in_minutes": 90,
+    "arguments": ["--run-date", "${run_date}", "--region", "${region}"],
+    "parameters": [
+      { "name": "run_date", "value": "2026-12-18" },
+      { "name": "region", "value": "ap-mumbai-1" }
+    ],
+    "configuration": { "spark.sql.shuffle.partitions": "200" }
+  },
+  "run": {
+    "display_name": "daily-sales-curation-2026-12-18",
+    "type": "BATCH",
+    "max_duration_in_minutes": 90
+  }
+}
